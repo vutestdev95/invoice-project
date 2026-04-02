@@ -1,5 +1,5 @@
 export default {
-  displayName: 'invoice-project-e2e',
+  displayName: 'e-invoice-e2e',
   preset: '../../jest.preset.js',
   globalSetup: '<rootDir>/src/support/global-setup.ts',
   globalTeardown: '<rootDir>/src/support/global-teardown.ts',

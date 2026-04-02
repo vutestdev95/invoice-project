@@ -1,7 +1,7 @@
 {
-  "name": "invoice-project",
+  "name": "bff",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "apps/invoice-project/src",
+  "sourceRoot": "apps/bff/src",
   "projectType": "application",
   "tags": [],
   "targets": {
@@ -10,7 +10,7 @@
       "options": {
         "command": "webpack-cli build",
         "args": ["--node-env=production"],
-        "cwd": "apps/invoice-project"
+        "cwd": "apps/bff"
       },
       "configurations": {
         "development": {
@@ -23,8 +23,8 @@
       "cache": true,
       "executor": "@nx/js:prune-lockfile",
       "outputs": [
-        "{workspaceRoot}/dist/apps/invoice-project/package.json",
-        "{workspaceRoot}/dist/apps/invoice-project/package-lock.json"
+        "{workspaceRoot}/dist/apps/bff/package.json",
+        "{workspaceRoot}/dist/apps/bff/package-lock.json"
       ],
       "options": {
         "buildTarget": "build"
@@ -33,9 +33,7 @@
     "copy-workspace-modules": {
       "dependsOn": ["build"],
       "cache": true,
-      "outputs": [
-        "{workspaceRoot}/dist/apps/invoice-project/workspace_modules"
-      ],
+      "outputs": ["{workspaceRoot}/dist/apps/bff/workspace_modules"],
       "executor": "@nx/js:copy-workspace-modules",
       "options": {
         "buildTarget": "build"
@@ -51,15 +49,15 @@
       "defaultConfiguration": "development",
       "dependsOn": ["build"],
       "options": {
-        "buildTarget": "invoice-project:build",
+        "buildTarget": "bff:build",
         "runBuildTargetDependencies": false
       },
       "configurations": {
         "development": {
-          "buildTarget": "invoice-project:build:development"
+          "buildTarget": "bff:build:development"
         },
         "production": {
-          "buildTarget": "invoice-project:build:production"
+          "buildTarget": "bff:build:production"
         }
       }
     },
