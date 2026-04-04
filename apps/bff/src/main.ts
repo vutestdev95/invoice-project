@@ -18,4 +18,6 @@ async function bootstrap() {
   );
 }
 
+console.log('hello world from server');
+
 bootstrap();
