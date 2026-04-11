@@ -1,14 +1,11 @@
-class Configuration {
-  NODE_ENV: string;
-  IS_DEV: boolean;
-  PORT: number;
-  GLOBAL_PREFIX: string;
+import { BaseConfiguration } from '@common/configuration/base.configuration';
+import { AppConfiguration } from '@common/configuration/app.configuration';
 
+class Configuration extends BaseConfiguration implements AppConfiguration {
+  PORT: number;
   constructor() {
-    this.NODE_ENV = process.env.NODE_ENV || 'development';
-    this.IS_DEV = this.NODE_ENV === 'development';
-    this.GLOBAL_PREFIX = process.env.GLOBAL_PREFIX || 'api/v1';
-    this.PORT = process.env.PORT ? Number.parseInt(process.env.PORT) : 3300;
+    super();
+    this.validate();
   }
 }
 
